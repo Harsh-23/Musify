@@ -18,34 +18,43 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 2.1.0+1
 
 environment:
-  sdk: ">=2.7.0 <3.0.0"
+  sdk: ">=2.17.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
-
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^0.1.3
-  http: ^0.12.2
-  audioplayer: 0.8.1
-  audioplayer_web: 0.7.1
-  des_plugin: ^0.0.3
-  ext_storage: ^1.0.3
-  audiotagger: ^1.1.0
-  path_provider: ^1.6.11
-  progress_dialog: ^1.2.4
-  gradient_widgets: ^0.5.2
-  material_design_icons_flutter: 4.0.5345
-  url_launcher: ^5.5.0
-  permission_handler: ^5.0.1+1
-  fluttertoast: ^7.0.2
-  cached_network_image: ^2.2.0+1
+  cupertino_icons: ^1.0.6
+  http: ^1.1.0
+  # Migrated from audioplayers to just_audio for better features and performance
+  just_audio: ^0.9.36
+  audio_session: ^0.1.18
+  audio_service: ^0.18.12  # Background audio playback with full control
+  dart_des: ^1.0.1  # Pure Dart DES implementation (port of pyDES)
+  # ext_storage: ^1.0.3
+  path_provider: ^2.1.1  # Replaced ext_storage with path_provider
+  # audiotagger: ^2.2.1  # Removed due to Android Gradle Plugin compatibility issues
+  audiotags: ^1.4.5
+  # progress_dialog: ^1.2.4
+  flutter_easyloading: ^3.0.5  # Replaced progress_dialog with flutter_easyloading
+  # gradient_widgets: ^0.6.0  # Temporarily disabled due to TextTheme.button compatibility issue
+  gradient_widgets_plus: ^1.0.0
+  material_design_icons_flutter: ^7.0.7296
+  url_launcher: ^6.2.1
+  permission_handler: ^11.0.1
+  fluttertoast: ^8.2.5
+  cached_network_image: ^3.3.0
+  provider: ^6.1.1  # State management solution following industry standards
+
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+dependency_overrides:
+  win32: ^5.14.0  # Override to fix UnmodifiableUint8ListView compatibility issue
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -66,8 +75,8 @@ flutter:
         - asset: fonts/DMSans-Medium.ttf
 
   # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
+  assets:
+    - assets/image.png
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
